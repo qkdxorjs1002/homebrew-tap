@@ -3,9 +3,9 @@ class Taplctl < Formula
 
   desc "Codex workflow harness backed by repo-local SQLite state"
   homepage "https://github.com/qkdxorjs1002/tapl"
-  url "https://github.com/qkdxorjs1002/tapl/releases/download/2.27.1/taplctl-2.27.1-py3-none-any.whl"
-  version "2.27.1"
-  sha256 "9720cf637140aa8c1957529f89136e3a1e8a40bdeab9ad0e9d1f7c101ea048ae"
+  url "https://github.com/qkdxorjs1002/tapl/releases/download/2.27.2/taplctl-2.27.2-py3-none-any.whl"
+  version "2.27.2"
+  sha256 "0e75f07806a3d1724d9c3aec9fc3d1dbeeb05b1dd71caf1386aa90c35d30b812"
   license "MIT"
   head "https://github.com/qkdxorjs1002/tapl.git", branch: "main"
 
@@ -17,39 +17,39 @@ class Taplctl < Formula
   on_macos do
     on_arm do
       resource "mcp-runtime" do
-        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.27.1/taplctl-mcp-runtime-2.27.1-macos-arm64.tar.gz"
-        sha256 "22c583e9aa8ddf432581a66e27c4bfb008b10709fd176b0a7f52c10ba303ab09"
+        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.27.2/taplctl-mcp-runtime-2.27.2-macos-arm64.tar.gz"
+        sha256 "45451030052dfefd778610b29e7f690807abfb24ab0e1303db0e903c96f2f55b"
       end
       resource "semantic-runtime" do
-        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.27.1/taplctl-semantic-runtime-2.27.1-macos-arm64.tar.gz"
-        sha256 "89db99506ed25807920ece1ebc7d36f227dddaef1e256e4101a9a81320e87068"
+        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.27.2/taplctl-semantic-runtime-2.27.2-macos-arm64.tar.gz"
+        sha256 "113edaf555cc039fbde6cc0b598aed579b8134692ef961b16cf2923c6d09c2a3"
       end
     end
     on_intel do
       resource "mcp-runtime" do
-        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.27.1/taplctl-mcp-runtime-2.27.1-macos-x86_64.tar.gz"
-        sha256 "9f7149edec802e4d170e14e34d461504d1c98402786a3b594a276bad2aa2ea50"
+        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.27.2/taplctl-mcp-runtime-2.27.2-macos-x86_64.tar.gz"
+        sha256 "38e24ae03a0aa725192052a10a7955adc6767cf753bfc3257a412eb023ad67a5"
       end
     end
   end
   on_linux do
     on_arm do
       resource "mcp-runtime" do
-        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.27.1/taplctl-mcp-runtime-2.27.1-linux-arm64.tar.gz"
-        sha256 "0dbe6cbb1e586686ed11400ffb244556372c3189b90ada229e165a50084c7b71"
+        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.27.2/taplctl-mcp-runtime-2.27.2-linux-arm64.tar.gz"
+        sha256 "bca8f9aec91d47430baaaafd867e73e3a6967bc883530c5066d66381f5dd66d7"
       end
       resource "semantic-runtime" do
-        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.27.1/taplctl-semantic-runtime-2.27.1-linux-arm64.tar.gz"
+        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.27.2/taplctl-semantic-runtime-2.27.2-linux-arm64.tar.gz"
         sha256 "c5d7079fa559092a4b0eeba4d74284a74c82cbdb1b99929d35f6fe0f543ce236"
       end
     end
     on_intel do
       resource "mcp-runtime" do
-        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.27.1/taplctl-mcp-runtime-2.27.1-linux-x86_64.tar.gz"
-        sha256 "232598060bd688ac247c27ac289610cf8216646194b9279734bec83cf31a8d43"
+        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.27.2/taplctl-mcp-runtime-2.27.2-linux-x86_64.tar.gz"
+        sha256 "ef296867e4c8411b5da56dd299991532b6d40b0134053cc48471e5085f0bdbe6"
       end
       resource "semantic-runtime" do
-        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.27.1/taplctl-semantic-runtime-2.27.1-linux-x86_64.tar.gz"
+        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.27.2/taplctl-semantic-runtime-2.27.2-linux-x86_64.tar.gz"
         sha256 "d517f83f752e3f7198bd0d41ff839b38963022aa81ed643df387fd086656dd67"
       end
     end
