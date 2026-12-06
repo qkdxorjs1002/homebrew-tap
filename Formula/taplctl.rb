@@ -3,9 +3,9 @@ class Taplctl < Formula
 
   desc "Codex workflow harness backed by repo-local SQLite state"
   homepage "https://github.com/qkdxorjs1002/tapl"
-  url "https://github.com/qkdxorjs1002/tapl/releases/download/2.28.2/taplctl-2.28.2-py3-none-any.whl"
-  version "2.28.2"
-  sha256 "04787943bd65fdefaac1df34be9e29d9f086c8d5440ce88af1746bbd7b40c5e5"
+  url "https://github.com/qkdxorjs1002/tapl/releases/download/2.29.0/taplctl-2.29.0-py3-none-any.whl"
+  version "2.29.0"
+  sha256 "d61a38bcd37e7d6b4c2e16ccec2d47686f49fc0ec77d426a18546856e9acf5e0"
   license "MIT"
   head "https://github.com/qkdxorjs1002/tapl.git", branch: "main"
 
@@ -17,39 +17,39 @@ class Taplctl < Formula
   on_macos do
     on_arm do
       resource "mcp-runtime" do
-        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.28.2/taplctl-mcp-runtime-2.28.2-macos-arm64.tar.gz"
-        sha256 "4a965c3b4d7a8266748c5e45afd2fcf86489a4d6e69a9856f1e754975b5fc7c0"
+        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.29.0/taplctl-mcp-runtime-2.29.0-macos-arm64.tar.gz"
+        sha256 "a5d192809ea1abd5d23a239459fb6334b21aa4c180ded5a09ef44add8f335d79"
       end
       resource "semantic-runtime" do
-        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.28.2/taplctl-semantic-runtime-2.28.2-macos-arm64.tar.gz"
-        sha256 "6bfd308e914fddcc91af66190ba185f68bf0b620b9c7a2ec1e69548cf79b28b3"
+        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.29.0/taplctl-semantic-runtime-2.29.0-macos-arm64.tar.gz"
+        sha256 "a612da39a8aba7ce000e3130636b221d367f2889640df3597b8e11a1809e90ba"
       end
     end
     on_intel do
       resource "mcp-runtime" do
-        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.28.2/taplctl-mcp-runtime-2.28.2-macos-x86_64.tar.gz"
-        sha256 "2e93010e4a88ac3cd467845e17f7ac99f7e9e45d5c0ba34f8099f5c2b30735ad"
+        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.29.0/taplctl-mcp-runtime-2.29.0-macos-x86_64.tar.gz"
+        sha256 "7c9b6d0187662b2d6eafb006924a4352dfebf7f0195153ce717a3aa195a981a6"
       end
     end
   end
   on_linux do
     on_arm do
       resource "mcp-runtime" do
-        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.28.2/taplctl-mcp-runtime-2.28.2-linux-arm64.tar.gz"
+        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.29.0/taplctl-mcp-runtime-2.29.0-linux-arm64.tar.gz"
         sha256 "30c4d83f5486efc90bba7f5254f82f57bdd295af62f7c28a38e8cc88ad688b48"
       end
       resource "semantic-runtime" do
-        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.28.2/taplctl-semantic-runtime-2.28.2-linux-arm64.tar.gz"
+        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.29.0/taplctl-semantic-runtime-2.29.0-linux-arm64.tar.gz"
         sha256 "c5d7079fa559092a4b0eeba4d74284a74c82cbdb1b99929d35f6fe0f543ce236"
       end
     end
     on_intel do
       resource "mcp-runtime" do
-        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.28.2/taplctl-mcp-runtime-2.28.2-linux-x86_64.tar.gz"
+        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.29.0/taplctl-mcp-runtime-2.29.0-linux-x86_64.tar.gz"
         sha256 "eef9d937c48e16569f9b867134295753a1f434a9332c712bbf8579e56d9351c4"
       end
       resource "semantic-runtime" do
-        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.28.2/taplctl-semantic-runtime-2.28.2-linux-x86_64.tar.gz"
+        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.29.0/taplctl-semantic-runtime-2.29.0-linux-x86_64.tar.gz"
         sha256 "d517f83f752e3f7198bd0d41ff839b38963022aa81ed643df387fd086656dd67"
       end
     end
@@ -104,8 +104,9 @@ class Taplctl < Formula
   # taplctl-service-restart-end
 
   service do
-    run [opt_bin/"taplctl", "viewer"]
-    keep_alive true
+    run [opt_bin/"taplctl", "viewer", "--service"]
+    run_at_load true
+    keep_alive successful_exit: false
     restart_delay 5
     log_path var/"log/taplctl-viewer.log"
     error_log_path var/"log/taplctl-viewer.log"
