@@ -3,9 +3,9 @@ class TaplctlPre < Formula
 
   desc "Codex workflow harness backed by repo-local SQLite state"
   homepage "https://github.com/qkdxorjs1002/tapl"
-  url "https://github.com/qkdxorjs1002/tapl/releases/download/2.31.0/taplctl-2.31.0-py3-none-any.whl"
-  version "2.31.0"
-  sha256 "87208775b66940e1c0b584d8f2afa637d030faa1e259af970b03641e58237220"
+  url "https://github.com/qkdxorjs1002/tapl/releases/download/3.0.0/taplctl-3.0.0-py3-none-any.whl"
+  version "3.0.0"
+  sha256 "6da239cd39b62195396922c74ae2d92b40e89797240a375094ca1ec47c395a88"
   license "MIT"
   head "https://github.com/qkdxorjs1002/tapl.git", branch: "main"
 
@@ -17,39 +17,39 @@ class TaplctlPre < Formula
   on_macos do
     on_arm do
       resource "mcp-runtime" do
-        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.31.0/taplctl-mcp-runtime-2.31.0-macos-arm64.tar.gz"
-        sha256 "d5dbaac0ed0e9e5d249d716db1c8e0ae12ac30e9cc60acb2728e2efb5c852f06"
+        url "https://github.com/qkdxorjs1002/tapl/releases/download/3.0.0/taplctl-mcp-runtime-3.0.0-macos-arm64.tar.gz"
+        sha256 "3dcbfda0bc78e1818ddf66205f0ac4bac0067dfdb95998751a8d0a86ba37aa55"
       end
       resource "semantic-runtime" do
-        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.31.0/taplctl-semantic-runtime-2.31.0-macos-arm64.tar.gz"
-        sha256 "de66dfd91f27163a056d55ff334c91e124fb3b9c25f1251102f2c10ec8e23885"
+        url "https://github.com/qkdxorjs1002/tapl/releases/download/3.0.0/taplctl-semantic-runtime-3.0.0-macos-arm64.tar.gz"
+        sha256 "f2a6839c5bf9c381740a2718180249a73b8d043352e1d1737e047d41dcf59687"
       end
     end
     on_intel do
       resource "mcp-runtime" do
-        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.31.0/taplctl-mcp-runtime-2.31.0-macos-x86_64.tar.gz"
-        sha256 "e6b53bd317453d4bf4f4a8a75bfcb7aa57d39e7eef4b40d59fa4549207586f7f"
+        url "https://github.com/qkdxorjs1002/tapl/releases/download/3.0.0/taplctl-mcp-runtime-3.0.0-macos-x86_64.tar.gz"
+        sha256 "9c66c6ec3910684d7ee9508a58f0da2736b1b0af7ab6e87c035eb2667ca3d47a"
       end
     end
   end
   on_linux do
     on_arm do
       resource "mcp-runtime" do
-        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.31.0/taplctl-mcp-runtime-2.31.0-linux-arm64.tar.gz"
-        sha256 "10bc4a0ae2c3c6de64d6562990778ce7c1f5c20492dd8a36f3752984db2784ac"
+        url "https://github.com/qkdxorjs1002/tapl/releases/download/3.0.0/taplctl-mcp-runtime-3.0.0-linux-arm64.tar.gz"
+        sha256 "961577cef83a4f50091dfe2baf98ed47297cf21880f6eb253044feb68ef02b52"
       end
       resource "semantic-runtime" do
-        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.31.0/taplctl-semantic-runtime-2.31.0-linux-arm64.tar.gz"
+        url "https://github.com/qkdxorjs1002/tapl/releases/download/3.0.0/taplctl-semantic-runtime-3.0.0-linux-arm64.tar.gz"
         sha256 "c5d7079fa559092a4b0eeba4d74284a74c82cbdb1b99929d35f6fe0f543ce236"
       end
     end
     on_intel do
       resource "mcp-runtime" do
-        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.31.0/taplctl-mcp-runtime-2.31.0-linux-x86_64.tar.gz"
-        sha256 "b082c3285939a701e820fe7ce1e60c65eee1a77aabe0addddcca07559a10853a"
+        url "https://github.com/qkdxorjs1002/tapl/releases/download/3.0.0/taplctl-mcp-runtime-3.0.0-linux-x86_64.tar.gz"
+        sha256 "6e76a57905a448dce33c4204e6f73cffe65131b544c9e7a55bdc504f53d98c05"
       end
       resource "semantic-runtime" do
-        url "https://github.com/qkdxorjs1002/tapl/releases/download/2.31.0/taplctl-semantic-runtime-2.31.0-linux-x86_64.tar.gz"
+        url "https://github.com/qkdxorjs1002/tapl/releases/download/3.0.0/taplctl-semantic-runtime-3.0.0-linux-x86_64.tar.gz"
         sha256 "d517f83f752e3f7198bd0d41ff839b38963022aa81ed643df387fd086656dd67"
       end
     end
@@ -60,6 +60,27 @@ class TaplctlPre < Formula
 
     quiet_system Formula["python@3.12"].opt_bin/"python3.12", "-c",
                  "import os, sys; v = os.confstr('CS_GNU_LIBC_VERSION').split()[1]; sys.exit(tuple(map(int, v.split('.'))) < (2, 28))"
+  end
+
+  def install_semantic_runtime(pip_install)
+    unless semantic_supported?
+      opoo "Semantic search is unsupported on this platform. Text search remains available."
+      return
+    end
+
+    resource("semantic-runtime").stage do
+      wheels = Pathname.glob("*.whl")
+      raise "Could not find semantic wheels" if wheels.empty?
+
+      system *pip_install, *wheels
+    end
+
+    # Homebrew runs post_install with a temporary HOME. Keep models across upgrades.
+    models = var/"tapl/models"
+    models.mkpath
+    libexec.install_symlink models => "tapl-models"
+  rescue StandardError => e
+    opoo "Could not install semantic search dependencies (#{e.message}). Text search remains available."
   end
   # taplctl-mcp-runtime-end
 
@@ -73,24 +94,32 @@ class TaplctlPre < Formula
     wheelhouse = buildpath/"wheelhouse"
     wheelhouse.mkpath
     resource("mcp-runtime").stage { wheelhouse.install Dir["*.whl"] }
-    if semantic_supported?
-      resource("semantic-runtime").stage { wheelhouse.install Dir["*.whl"] }
-    end
 
     dependency_wheels = wheelhouse.glob("*.whl")
     raise "Could not find dependency wheels" if dependency_wheels.empty?
     virtualenv_create(libexec, "python3.12", system_site_packages: false)
-    system "python3.12", "-m", "pip", "--python=#{libexec}/bin/python", "install",
-           "--no-index", "--no-deps", "--no-compile", *dependency_wheels
-    system "python3.12", "-m", "pip", "--python=#{libexec}/bin/python", "install",
-           "--no-index", "--no-deps", "--no-compile", wheel
+    pip_install = ["python3.12", "-m", "pip", "--python=#{libexec}/bin/python", "install",
+                   "--no-index", "--no-deps", "--no-compile"]
+    system *pip_install, *dependency_wheels
+    system *pip_install, wheel
     bin.install_symlink libexec/"bin/taplctl"
     bin.install_symlink libexec/"bin/tapl-mcp"
     bin.install_symlink libexec/"bin/tapl-hook"
+    install_semantic_runtime(pip_install)
   end
 
   # taplctl-service-restart-begin
+  def prepare_semantic_model
+    return unless (libexec/"tapl-models").symlink?
+
+    system libexec/"bin/python", "-I", "-B", "-m", "taplctl.semantic_setup"
+  rescue StandardError
+    opoo "Semantic search setup failed. Text search remains available."
+  end
+
   def post_install
+    prepare_semantic_model
+
     if OS.mac?
       quiet_system "/bin/launchctl", "kill", "SIGTERM", "gui/#{Process.uid}/#{plist_name}"
     elsif OS.linux?
